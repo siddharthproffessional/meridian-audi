@@ -1,0 +1,81 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ----------------------------------------------------------------------------
+   BASE LAYER — global defaults for the midnight surface
+---------------------------------------------------------------------------- */
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Respect users who prefer reduced motion */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+
+  body {
+    @apply bg-ink-950 text-paper font-sans antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display text-paper;
+  }
+
+  /* Visible, on-brand focus ring for keyboard users across the app */
+  :focus-visible {
+    outline: 2px solid theme('colors.electric.400');
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Custom selection */
+  ::selection {
+    background: theme('colors.electric.500');
+    color: theme('colors.ink.950');
+  }
+}
+
+/* ----------------------------------------------------------------------------
+   COMPONENT UTILITIES
+---------------------------------------------------------------------------- */
+@layer components {
+  /* Uppercase eyebrow label used above section headings */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-eyebrow text-electric-300;
+  }
+
+  /* Subtle hairline divider used between dark surfaces */
+  .hairline {
+    @apply border-t border-ink-700/60;
+  }
+
+  /* Thin film grain / depth overlay helper (applied via ::after where needed) */
+  .surface-card {
+    @apply rounded-card border border-ink-700/60 bg-ink-850;
+  }
+}
+
+/* Hide scrollbars on horizontal carousels while keeping scroll functionality */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
